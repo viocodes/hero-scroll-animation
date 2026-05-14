@@ -93,7 +93,9 @@ export function HeroFrameSequence() {
 
     // Intro animation
     const tl = gsap.timeline({ delay: 0.2 });
-    tl.to(titleRef.current?.querySelectorAll(".reveal-char") ?? [], {
+    const chars = titleRef.current?.querySelectorAll(".reveal-char") ?? [];
+    gsap.set(chars, { yPercent: 110, opacity: 0 });
+    tl.to(chars, {
       yPercent: 0,
       opacity: 1,
       duration: 1.2,
@@ -135,8 +137,11 @@ export function HeroFrameSequence() {
     <section ref={sectionRef} className="relative h-screen w-full overflow-hidden bg-background">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       {/* Vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.65)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/80" />
+      <div className="pointer-events-none absolute inset-0 bg-black/45" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.85)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/60 via-background/10 to-background" />
+      <div className="pointer-events-none absolute -left-1/4 top-1/3 h-[60vh] w-[60vh] rounded-full bg-gold/10 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-1/4 top-1/4 h-[50vh] w-[50vh] rounded-full bg-gold-deep/15 blur-[120px]" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
         <span className="mb-6 text-[10px] uppercase tracking-[0.5em] text-gold/80">
