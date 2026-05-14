@@ -93,7 +93,9 @@ export function HeroFrameSequence() {
 
     // Intro animation
     const tl = gsap.timeline({ delay: 0.2 });
-    tl.to(titleRef.current?.querySelectorAll(".reveal-char") ?? [], {
+    const chars = titleRef.current?.querySelectorAll(".reveal-char") ?? [];
+    gsap.set(chars, { yPercent: 110, opacity: 0 });
+    tl.to(chars, {
       yPercent: 0,
       opacity: 1,
       duration: 1.2,
