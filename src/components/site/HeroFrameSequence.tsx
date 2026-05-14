@@ -93,20 +93,13 @@ export function HeroFrameSequence() {
 
     // Intro animation
     const tl = gsap.timeline({ delay: 0.2 });
-    tl.from(titleRef.current?.querySelectorAll(".reveal-char") ?? [], {
-      yPercent: 110,
-      opacity: 0,
-      duration: 1.1,
+    tl.to(titleRef.current?.querySelectorAll(".reveal-char") ?? [], {
+      yPercent: 0,
+      opacity: 1,
+      duration: 1.2,
       ease: "expo.out",
-      stagger: 0.04,
+      stagger: 0.035,
     })
-      .to(titleRef.current?.querySelectorAll(".reveal-char") ?? [], {
-        yPercent: 0,
-        opacity: 1,
-        duration: 1.1,
-        ease: "expo.out",
-        stagger: 0.04,
-      }, 0)
       .from(subRef.current, { y: 30, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.6")
       .from(ctaRef.current, { y: 20, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
       .from(scrollHintRef.current, { opacity: 0, duration: 0.8 }, "-=0.4");
