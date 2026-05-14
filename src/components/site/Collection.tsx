@@ -77,14 +77,16 @@ export function Collection() {
 
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
-            <article key={p.name} className="product-card group relative overflow-hidden rounded-2xl border border-gold/15 bg-card">
+            <article key={p.name} className="product-card group relative overflow-hidden rounded-2xl border border-gold/15 bg-card transition-colors hover:border-gold/40">
+              <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <div className="relative h-[460px] overflow-hidden">
                 <img
                   src={p.img}
                   alt={p.name}
-                  className="h-[120%] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-[120%] w-full object-cover transition-all duration-[1200ms] ease-out group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(circle at 50% 80%, rgba(212,175,90,0.18), transparent 60%)" }} />
               </div>
               <div className="relative p-8">
                 <div className="flex items-baseline justify-between">
